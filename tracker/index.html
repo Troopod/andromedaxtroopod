@@ -234,9 +234,10 @@ details.miss summary::-webkit-details-marker{display:none}
 details.miss summary::after{content:"";width:6px;height:6px;border-right:1.5px solid var(--text2);border-bottom:1.5px solid var(--text2);transform:rotate(45deg);margin-top:-3px;transition:transform .15s}
 details.miss[open] summary::after{transform:rotate(-135deg);margin-top:3px}
 details.miss summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:20px}
-details.miss ul{margin:8px 0 2px;padding-left:18px;font-size:13px;color:var(--text2);text-align:left;min-width:180px}
+details.miss ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--text2);text-align:left;min-width:180px}
 details.miss li{margin-bottom:3px}
-details.miss .mh2{font-size:12px;color:var(--text3);margin-top:8px}
+details.miss .mbox{margin-top:8px;background:var(--bg3);border:1px solid var(--aborder);border-radius:10px;padding:10px 14px;min-width:220px}
+details.miss .mh2{font-size:12px;color:var(--alt);font-weight:500}
 </style>
 <section class="sec" id="files">
 <div class="eyebrow">Files</div>
@@ -504,7 +505,7 @@ $("upd").textContent="Last updated "+fd(DATA.updated);
  const it=DATA.requests.reduce((a,r)=>{r.sections.forEach(x=>{a[0]+=x[2];a[1]+=x[3];a[2]+=(x[5]||0)});return a},[0,0,0]);
  const dr=it[0]?Math.round(it[1]/it[0]*100):0;
  const tp=(l,v,sub,c)=>`<div class="tp"><div class="h"><span>${esc(l)}</span><span><b>${v}%</b> ${esc(sub)}</span></div><div class="tbar"><i style="width:${Math.max(v,v>0?2:0)}%;background:${c}"></i></div></div>`;
- $("tprog").innerHTML=tp("Audit progress",ap,"across "+DATA.areas.length+" areas","var(--accent)")+tp("Timeline",tl,"of 9 weeks","var(--alt)")+tp("Data received",dr,it[1]+" of "+it[0]+", "+it[2]+" in part","var(--green)");}
+ $("tprog").innerHTML=tp("Audit progress",ap,"across "+DATA.areas.length+" areas","var(--accent)")+tp("Timeline",tl,"of 9 weeks","var(--alt)")+tp("Data received",dr,it[1]+" of "+it[0]+" items","var(--green)");}
 
 /* money */
 const B=DATA.baseline;const target=B.total*B.thirdParty*B.minPct/100;
@@ -539,10 +540,10 @@ const thread=(r,k)=>`<div class="card th"><div class="thh"><b>${esc(r.name)}</b>
 <dl class="meta"><dt>With</dt><dd>${esc(r.to)}</dd><dt>Sent on</dt><dd>${esc(fd(r.sent))}</dd><dt>Thread</dt><dd>${esc(r.thread)}</dd>${r.sheet?`<dt>Sheet</dt><dd>${esc(r.sheet)}</dd>`:""}</dl>
 ${r.view?`<div class="view"><span>Our view: </span>${esc(fixRs(r.view))}</div>`:""}<div class="nx"><span>Next: </span>${esc(r.next)}</div>${k?fileBtns(k):""}</div>`;
 const REQ=id=>DATA.requests.find(r=>r.id===id);
-const missList=items=>items&&items.length?`<div class="mh2">Missing</div><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
-const missFor=(rid,sid)=>{if(rid!=="fin"||!DATA.finItems)return [];return DATA.finItems.filter(i=>i[0][0]===sid&&i[2]!=="Received").flatMap(i=>i[2]==="Missing"?[i[0]+": "+i[1]]:(i[5]||[]).map(m=>i[0]+": "+m))};
+const missList=items=>items&&items.length?`<div class="mbox"><div class="mh2">Missing, please share</div><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:"";
+const missFor=(rid,sid)=>{if(rid!=="fin"||!DATA.finItems)return [];return DATA.finItems.filter(i=>i[0][0]===sid&&i[2]!=="Received").flatMap(i=>i[2]==="Missing"?[i[1]]:(i[5]||[]))};
 const stCell=(p,list)=>p[1]==="progress"&&list.length?`<details class="miss"><summary>${pill(p[0],p[1])}</summary>${missList(list)}</details>`:pill(p[0],p[1]);
-const secPill=s=>s[3]>=s[2]?["Received","done"]:(s[3]>0||(s[5]||0)>0)?["Partially received","progress"]:["Pending","pending"];
+const secPill=s=>s[3]>=s[2]?["Received","done"]:(s[3]>0||(s[5]||0)>0)?["Partial","progress"]:["Pending","pending"];
 const areasFor=(rid,sid)=>DATA.areas.filter(a=>a.asks.some(x=>x[0]===rid&&(x[1]===sid||x[1]==="*"))).map(a=>two(a.id)).join(", ");
 
 /* area sections */
@@ -564,13 +565,13 @@ ${a.m365?`<h3>Savings levers</h3><div class="card scroll"><table class="stack"><
 <h3>What we know so far</h3>
 <div class="card">${a.known.length?`<ul class="known">${a.known.map(k=>`<li>${esc(fixRs(k))}</li>`).join("")}</ul>`:`<p class="empty">Nothing yet. Work on this area has not started.</p>`}</div>
 <h3>Data requested</h3>
-<div class="card scroll">${asks.length?`<table class="stack"><thead><tr><th>Sheet</th><th>Section</th><th class="n">Items</th><th class="n">Received</th><th>Stage</th></tr></thead><tbody>${asks.map(x=>{const p=secPill(x.s);return `<tr><td>${esc(x.r.name)}</td><td>${esc(x.s[0]+". "+x.s[1])}</td><td class="n">${x.s[2]}</td><td class="n">${x.s[3]}${x.s[5]?` + ${x.s[5]} part`:""}</td><td>${stCell(p,missFor(x.r.id,x.s[0]))}</td></tr>`}).join("")}</tbody></table>`:`<p class="empty">No data requested yet.</p>`}
+<div class="card scroll">${asks.length?`<table class="stack"><thead><tr><th>Sheet</th><th>Section</th><th class="n">Items</th><th>Status</th></tr></thead><tbody>${asks.map(x=>{const p=secPill(x.s);return `<tr><td>${esc(x.r.name)}</td><td>${esc(x.s[0]+". "+x.s[1])}</td><td class="n">${x.s[2]}</td><td>${stCell(p,missFor(x.r.id,x.s[0]))}</td></tr>`}).join("")}</tbody></table>`:`<p class="empty">No data requested yet.</p>`}
 ${a.todo?`<p class="empty" style="margin-top:${asks.length?"12px":"8px"}">Still to request: ${esc(a.todo)}.</p>`:""}</div>
 </section>`}).join("");
 
 /* requests tab */
 const finDetail=()=>DATA.finItems?`<h3 style="margin-top:6px">Finance pack, item by item</h3><p class="sub" style="font-size:14px;margin-bottom:12px">${esc(DATA.finPack)}</p><div class="card scroll" style="margin-bottom:26px"><table class="stack"><thead><tr><th>Item</th><th>Requested</th><th>Status</th><th>What came</th></tr></thead><tbody>${DATA.finItems.map(i=>`<tr><td>${esc(i[0])}</td><td>${esc(i[1])}</td><td>${i[2]==="Partial"&&i[5]?`<details class="miss"><summary>${pill(i[2],i[3])}</summary>${missList(i[5])}</details>`:pill(i[2],i[3])}</td><td>${esc(i[4]||"Not in the pack")}</td></tr>`).join("")}</tbody></table></div>`:"";
-$("reqList").innerHTML=DATA.requests.map(r=>thread(r,r.id)+`<div class="card scroll" style="margin:-2px 0 26px"><table class="stack"><thead><tr><th>Section</th><th class="n">Items</th><th class="n">Received</th><th>Stage</th><th>Feeds area</th><th>Note</th></tr></thead><tbody>${r.sections.map(s=>{const p=secPill(s);return `<tr><td>${esc(s[0]+". "+s[1])}</td><td class="n">${s[2]}</td><td class="n">${s[3]}${s[5]?` + ${s[5]} part`:""}</td><td>${stCell(p,missFor(r.id,s[0]))}</td><td>${esc(areasFor(r.id,s[0])||"Baseline")}</td><td>${esc(s[4]||"")}</td></tr>`}).join("")}</tbody></table></div>${r.id==="fin"?finDetail():""}`).join("");
+$("reqList").innerHTML=DATA.requests.map(r=>thread(r,r.id)+`<div class="card scroll" style="margin:-2px 0 26px"><table class="stack"><thead><tr><th>Section</th><th class="n">Items</th><th>Status</th><th>Feeds area</th><th>Note</th></tr></thead><tbody>${r.sections.map(s=>{const p=secPill(s);return `<tr><td>${esc(s[0]+". "+s[1])}</td><td class="n">${s[2]}</td><td>${stCell(p,missFor(r.id,s[0]))}</td><td>${esc(areasFor(r.id,s[0])||"Baseline")}</td><td>${esc(s[4]||"")}</td></tr>`}).join("")}</tbody></table></div>${r.id==="fin"?finDetail():""}`).join("");
 
 /* org */
 const card=p=>`<div class="person ${p.lead?"lead":""}"><div class="av">${esc(ini(p.n))}</div><div><b>${esc(p.n)}</b><span class="r">${esc(p.r)}</span>${p.e?`<span class="e">${esc(p.e)}</span>`:""}<div class="o">${esc(p.o)}</div></div></div>`;
