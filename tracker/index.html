@@ -342,7 +342,7 @@ areas:[
   q:"Is each user on the licence that matches how they actually use it, at the best price?",
   analyses:"Licences held against assigned and active users; mailbox size and email app usage; duplicate licences; vendor quotes on one basis.",
   comparator:"Five vendor quotes for the renewal; Microsoft list pricing.",
-  known:["4,921 licences, about Rs 1.72 Cr a year across five vendor quotes.","Most users are likely light email users rather than power users.","Finance pack: InfoCloud invoices include Exchange Online (Plan 1) licences, so InfoCloud may be the current Microsoft vendor. To confirm."],
+  known:["Renewal is due on 20 Dec 2026.","4,921 licences, about Rs 1.72 Cr a year across five vendor quotes.","Most users are likely light email users rather than power users.","Finance pack: InfoCloud invoices include Exchange Online (Plan 1) licences, so InfoCloud may be the current Microsoft vendor. To confirm."],
   asks:[["m365","*"]],threads:["m365"],m365:true}
 ],
 
@@ -376,11 +376,11 @@ vendors:[
  ["ISO / PIMS auditor (name to confirm)","Internal audit for ISO and PIMS","","1"]],
 
 requests:[
- {id:"tech",name:"Tech information request",sheet:"Tech Information Request.xlsx",to:"Raviraj Shah, Mandar Nalawade",thread:"Troopod x Andromeda | Tech",sent:"?",stage:"Awaiting response",st:"pending",next:"Awaiting response from Raviraj and Mandar; Section A (firewall) first",
+ {id:"tech",name:"Tech information request",sheet:"Tech Information Request.xlsx",to:"Raviraj Shah, Mandar Nalawade",thread:"Troopod x Andromeda | Tech",sent:"2026-12-07",stage:"Awaiting response",st:"pending",next:"Awaiting response from Raviraj and Mandar; Section A (firewall) first",
   sections:[["A","Firewall replacement (priority)",11,0],["B","AWS infrastructure",7,0],["C","Azure VDI",5,0],["D","Offline physical server",3,0,"Can be skipped if single server with no running cost"],["E","Tools and licences",3,0],["F","Technical team and vendors",3,0],["G","Compliance and security",4,0]]},
  {id:"fin",name:"Finance information request",sheet:"Finance Information Request.xlsx",to:"Aniket",thread:"Troopod x Andromeda | Finance",sent:"?",stage:"Partially received",st:"progress",next:"Ask Aniket for the 6 missing items and the months not covered (pack covers Apr to Oct or Nov 2026)",
   sections:[["A","Firewall and IT security spend (priority)",4,1,"",2],["B","Cloud and infrastructure costs",3,0,"Apr to Oct 2026 only",3],["C","Vendor contracts and agreements",6,3,"",2],["D","Software and subscriptions",2,0,"No Jira or Zoho invoices",1],["E","Summary financials",3,0,"Feeds the week 3 baseline",0]]},
- {id:"m365",name:"Microsoft 365 licence review",sheet:"Microsoft 365 Licence Review.xlsx",to:"Raviraj Shah",thread:"Troopod x Andromeda | Tech",sent:"",stage:"Ready to send",st:"ready",next:"Send sheet; confirm renewal date and whether a vendor is committed",
+ {id:"m365",name:"Microsoft 365 licence review",sheet:"Microsoft 365 Licence Review.xlsx",to:"Raviraj Shah",thread:"Troopod x Andromeda | Tech",sent:"2026-12-10",stage:"Awaiting response",st:"pending",next:"Exports and usage reports first; renewal is due on 20 Dec 2026",
   sections:[["1","Duplicate mailbox licences",2,0],["2","Apps for business + Basic to Standard",2,0],["3","Move up to 200 users to Business Basic",2,0],["4","Kiosk for light users",5,0],["5","Teams add-ons for Wealth",2,0],["6","Current licences baseline",3,0],["7","Vendor quotes",3,0]]}
 ],
 finItems:[
@@ -407,8 +407,8 @@ threads:{
  firewall:{name:"Firewall replacement (TZ570 to TZ670)",to:"Raju Pemberthi, for Mandar",thread:"Re: FW: VAPT Reports (Finding Risk)",sent:"2026-12-09",stage:"Awaiting IT data",st:"progress",
   next:"Licence page, firmware version, user count and limit hit, VAPT findings; then our final recommendation",
   view:"Hold the 3-year order: both models are Gen 7 with the same security services, so a licence renewal and firmware update may fix it."},
- m365:{name:"Microsoft 365 renewal",to:"Raviraj Shah",thread:"Troopod x Andromeda | Tech",sent:"",stage:"Ready to send",st:"ready",
-  next:"Send the licence review sheet; confirm the renewal date and whether a vendor is committed",
+ m365:{name:"Microsoft 365 renewal",to:"Raviraj Shah",thread:"Troopod x Andromeda | Tech",sent:"2026-12-10",stage:"Awaiting response",st:"pending",
+  next:"Renewal due 20 Dec 2026. Waiting for the licence review data from Raviraj; confirm whether a vendor is committed",
   view:"Savings from right-sized licences and a negotiated price, to be sized once usage data is in and verified."}
 },
 fwQuotes:[
@@ -428,19 +428,20 @@ m365rows:[
 next:[
  ["Share TZ570 licence page, firmware, user count and VAPT findings","Mandar, via Raju","1","Awaiting IT data","progress"],
  ["Send final firewall recommendation once data is in","Rahul","1","Not started","pending"],
- ["Send Microsoft 365 licence review sheet","Jaanya","11","Ready to send","ready"],
- ["Confirm Microsoft 365 renewal date and vendor status","Raju","11","Pending","pending"],
+ ["Share Microsoft 365 licence review data (sheet sent 10 Dec)","Raviraj","11","Awaiting response","pending"],
+ ["Confirm whether a vendor is committed for the 20 Dec renewal","Raju","11","Pending","pending"],
  ["Follow up with Raviraj and Mandar on tech request, Section A first","Jaanya","1, 3, 5, 7, 9, 10","Awaiting response","pending"],
  ["Ask Aniket for the 6 missing finance items and months before Apr 2026","Jaanya","Baseline","Not started","pending"],
  ["Ask IT how many firewalls are in use, given the TZ670 invoice from Jan 2025","Jaanya","1","Not started","pending"],
  ["Issue data requests for area 4, and tickets and scope for areas 2, 6 and 8","Jaanya","2, 4, 6, 8","Not started","pending"],
- ["Confirm Aniket's email address","Jaanya","Finance","Pending","pending"]],
+ ["Confirm Aniket's email address","Jaanya","Finance","Done","done"]],
 log:[
+ ["2026-12-11","Microsoft 365 renewal confirmed as due on 20 Dec 2026. Licence review data awaited from Raviraj."],
  ["2026-12-11","Aniket shared the finance pack: 2 zip files, 89 PDFs. 4 of 18 finance items received in full, 8 in part, 6 missing. Most invoices cover Apr to Oct or Nov 2026."],
  ["2026-12-11","Finance pack shows a TZ670 with 3-year protection already bought in Jan 2025. To raise with IT before the new firewall order."],
  ["2026-12-11","Tracker reorganised by the ten audit areas in the proposal, plus Microsoft 365."],
  ["2026-12-10","Aniket confirmed he will send the finance data. Tech request awaiting response from Raviraj and Mandar."],
- ["2026-12-10","Microsoft 365 licence review sheet (19 items) prepared for the tech team."],
+ ["2026-12-10","Microsoft 365 licence review sheet (19 items) sent to Raviraj."],
  ["2026-12-09","Microsoft 365 renewal quotes from 5 vendors reviewed (about Rs 1.72 Cr). Savings target of about Rs 45 lakh set."],
  ["2026-12-09","Rahul sent the firewall review to Raju: hold the 3-year TZ670 order until licence, capacity and VAPT details come in."],
  ["2026-12-09","Raju shared the other two firewall quotes and asked to finalise the same day."],
