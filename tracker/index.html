@@ -229,6 +229,14 @@ th.n{font-family:inherit;font-size:12px}
 .ptable td.band{background:var(--adim);color:var(--accent);font-weight:600}
 .ptable td{color:var(--text2)}
 .msg{font-size:13px;color:var(--text3);margin-top:8px;min-height:1em}
+details.miss summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+details.miss summary::-webkit-details-marker{display:none}
+details.miss summary::after{content:"";width:6px;height:6px;border-right:1.5px solid var(--text2);border-bottom:1.5px solid var(--text2);transform:rotate(45deg);margin-top:-3px;transition:transform .15s}
+details.miss[open] summary::after{transform:rotate(-135deg);margin-top:3px}
+details.miss summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:20px}
+details.miss ul{margin:8px 0 2px;padding-left:18px;font-size:13px;color:var(--text2);text-align:left;min-width:180px}
+details.miss li{margin-bottom:3px}
+details.miss .mh2{font-size:12px;color:var(--text3);margin-top:8px}
 </style>
 <section class="sec" id="files">
 <div class="eyebrow">Files</div>
@@ -385,20 +393,20 @@ requests:[
 ],
 finItems:[
  ["A1","All firewall replacement quotations","Received","done","All four quotes came through Raju on the firewall thread (9 Dec)"],
- ["A2","TZ570 purchase invoice and licence renewal invoices","Partial","progress","TZ570 3-year support invoice (Dec 2024). Original TZ570 purchase invoice missing. Also a TZ670 invoice (Jan 2025)"],
- ["A4","Other network and security spend (endpoint security etc.)","Partial","progress","Bitdefender patch management approval through InfoCloud"],
+ ["A2","TZ570 purchase invoice and licence renewal invoices","Partial","progress","TZ570 3-year support invoice (Dec 2024). Original TZ570 purchase invoice missing. Also a TZ670 invoice (Jan 2025)",["Original TZ570 purchase invoice","Any TZ570 licence renewal invoices other than the Dec 2024 support renewal"]],
+ ["A4","Other network and security spend (endpoint security etc.)","Partial","progress","Bitdefender patch management approval through InfoCloud",["Invoices for any other network or security tools","Confirmation if Bitdefender is the only endpoint tool"]],
  ["A5","Other pending IT purchase approvals or quotations","Missing","pending",""],
- ["B1","AWS invoices, last 12 months","Partial","progress","Apr to Oct 2026"],
- ["B2","Microsoft Azure invoices incl. VDI, last 12 months","Partial","progress","InfoCloud, Apr to Oct 2026"],
- ["B3","Contract and invoices of the VDI vendor","Partial","progress","InfoCloud invoices; no contract"],
+ ["B1","AWS invoices, last 12 months","Partial","progress","Apr to Oct 2026",["AWS invoices for Dec 2025 to Mar 2026","AWS invoice for Nov 2026"]],
+ ["B2","Microsoft Azure invoices incl. VDI, last 12 months","Partial","progress","InfoCloud, Apr to Oct 2026",["InfoCloud Azure invoices for Dec 2025 to Mar 2026","InfoCloud Azure invoice for Nov 2026"]],
+ ["B3","Contract and invoices of the VDI vendor","Partial","progress","InfoCloud invoices; no contract",["InfoCloud contract for VDI managed services"]],
  ["C1","Development vendor agreement","Received","done","Pegasus signed agreement"],
- ["C2","Development vendor invoices, last 12 months","Partial","progress","Apr to Oct 2026"],
+ ["C2","Development vendor invoices, last 12 months","Partial","progress","Apr to Oct 2026",["Pegasus invoices for Dec 2025 to Mar 2026","Pegasus invoice for Nov 2026"]],
  ["C3","Virtual CISO agreement and invoices","Received","done","Second Quadrant agreement and Apr to Oct 2026 invoices"],
  ["C4","VAPT vendor (Matrix3D) agreement and invoices","Received","done","Agreement and five invoices"],
  ["C5","ISO / PIMS audit agreements and fees","Missing","pending",""],
- ["C6","Any other IT vendor agreements","Partial","progress","Tagnpin agreement, WebEngage order form. No agreements for Celusion, Slough PR or InfoCloud"],
+ ["C6","Any other IT vendor agreements","Partial","progress","Tagnpin agreement, WebEngage order form. No agreements for Celusion, Slough PR or InfoCloud",["Celusion agreement (Decide support)","Slough PR agreement","InfoCloud agreement"]],
  ["D1","Jira and Zoho invoices","Missing","pending",""],
- ["D2","Other recurring software and SaaS","Partial","progress","WebEngage, Tagnpin"],
+ ["D2","Other recurring software and SaaS","Partial","progress","WebEngage, Tagnpin",["Confirmation of any other recurring software or SaaS subscriptions","Invoices for those subscriptions"]],
  ["E1","IT expense ledger, last 12 months","Missing","pending",""],
  ["E2","Current-year IT budget","Missing","pending",""],
  ["E3","Upcoming renewals or committed payments","Missing","pending",""]],
@@ -531,6 +539,9 @@ const thread=(r,k)=>`<div class="card th"><div class="thh"><b>${esc(r.name)}</b>
 <dl class="meta"><dt>With</dt><dd>${esc(r.to)}</dd><dt>Sent on</dt><dd>${esc(fd(r.sent))}</dd><dt>Thread</dt><dd>${esc(r.thread)}</dd>${r.sheet?`<dt>Sheet</dt><dd>${esc(r.sheet)}</dd>`:""}</dl>
 ${r.view?`<div class="view"><span>Our view: </span>${esc(fixRs(r.view))}</div>`:""}<div class="nx"><span>Next: </span>${esc(r.next)}</div>${k?fileBtns(k):""}</div>`;
 const REQ=id=>DATA.requests.find(r=>r.id===id);
+const missList=items=>items&&items.length?`<div class="mh2">Missing</div><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+const missFor=(rid,sid)=>{if(rid!=="fin"||!DATA.finItems)return [];return DATA.finItems.filter(i=>i[0][0]===sid&&i[2]!=="Received").flatMap(i=>i[2]==="Missing"?[i[0]+": "+i[1]]:(i[5]||[]).map(m=>i[0]+": "+m))};
+const stCell=(p,list)=>p[1]==="progress"&&list.length?`<details class="miss"><summary>${pill(p[0],p[1])}</summary>${missList(list)}</details>`:pill(p[0],p[1]);
 const secPill=s=>s[3]>=s[2]?["Received","done"]:(s[3]>0||(s[5]||0)>0)?["Partially received","progress"]:["Pending","pending"];
 const areasFor=(rid,sid)=>DATA.areas.filter(a=>a.asks.some(x=>x[0]===rid&&(x[1]===sid||x[1]==="*"))).map(a=>two(a.id)).join(", ");
 
@@ -553,13 +564,13 @@ ${a.m365?`<h3>Savings levers</h3><div class="card scroll"><table class="stack"><
 <h3>What we know so far</h3>
 <div class="card">${a.known.length?`<ul class="known">${a.known.map(k=>`<li>${esc(fixRs(k))}</li>`).join("")}</ul>`:`<p class="empty">Nothing yet. Work on this area has not started.</p>`}</div>
 <h3>Data requested</h3>
-<div class="card scroll">${asks.length?`<table class="stack"><thead><tr><th>Sheet</th><th>Section</th><th class="n">Items</th><th class="n">Received</th><th>Stage</th></tr></thead><tbody>${asks.map(x=>{const p=secPill(x.s);return `<tr><td>${esc(x.r.name)}</td><td>${esc(x.s[0]+". "+x.s[1])}</td><td class="n">${x.s[2]}</td><td class="n">${x.s[3]}${x.s[5]?` + ${x.s[5]} part`:""}</td><td>${pill(p[0],p[1])}</td></tr>`}).join("")}</tbody></table>`:`<p class="empty">No data requested yet.</p>`}
+<div class="card scroll">${asks.length?`<table class="stack"><thead><tr><th>Sheet</th><th>Section</th><th class="n">Items</th><th class="n">Received</th><th>Stage</th></tr></thead><tbody>${asks.map(x=>{const p=secPill(x.s);return `<tr><td>${esc(x.r.name)}</td><td>${esc(x.s[0]+". "+x.s[1])}</td><td class="n">${x.s[2]}</td><td class="n">${x.s[3]}${x.s[5]?` + ${x.s[5]} part`:""}</td><td>${stCell(p,missFor(x.r.id,x.s[0]))}</td></tr>`}).join("")}</tbody></table>`:`<p class="empty">No data requested yet.</p>`}
 ${a.todo?`<p class="empty" style="margin-top:${asks.length?"12px":"8px"}">Still to request: ${esc(a.todo)}.</p>`:""}</div>
 </section>`}).join("");
 
 /* requests tab */
-const finDetail=()=>DATA.finItems?`<h3 style="margin-top:6px">Finance pack, item by item</h3><p class="sub" style="font-size:14px;margin-bottom:12px">${esc(DATA.finPack)}</p><div class="card scroll" style="margin-bottom:26px"><table class="stack"><thead><tr><th>Item</th><th>Requested</th><th>Status</th><th>What came</th></tr></thead><tbody>${DATA.finItems.map(i=>`<tr><td>${esc(i[0])}</td><td>${esc(i[1])}</td><td>${pill(i[2],i[3])}</td><td>${esc(i[4]||"Not in the pack")}</td></tr>`).join("")}</tbody></table></div>`:"";
-$("reqList").innerHTML=DATA.requests.map(r=>thread(r,r.id)+`<div class="card scroll" style="margin:-2px 0 26px"><table class="stack"><thead><tr><th>Section</th><th class="n">Items</th><th class="n">Received</th><th>Stage</th><th>Feeds area</th><th>Note</th></tr></thead><tbody>${r.sections.map(s=>{const p=secPill(s);return `<tr><td>${esc(s[0]+". "+s[1])}</td><td class="n">${s[2]}</td><td class="n">${s[3]}${s[5]?` + ${s[5]} part`:""}</td><td>${pill(p[0],p[1])}</td><td>${esc(areasFor(r.id,s[0])||"Baseline")}</td><td>${esc(s[4]||"")}</td></tr>`}).join("")}</tbody></table></div>${r.id==="fin"?finDetail():""}`).join("");
+const finDetail=()=>DATA.finItems?`<h3 style="margin-top:6px">Finance pack, item by item</h3><p class="sub" style="font-size:14px;margin-bottom:12px">${esc(DATA.finPack)}</p><div class="card scroll" style="margin-bottom:26px"><table class="stack"><thead><tr><th>Item</th><th>Requested</th><th>Status</th><th>What came</th></tr></thead><tbody>${DATA.finItems.map(i=>`<tr><td>${esc(i[0])}</td><td>${esc(i[1])}</td><td>${i[2]==="Partial"&&i[5]?`<details class="miss"><summary>${pill(i[2],i[3])}</summary>${missList(i[5])}</details>`:pill(i[2],i[3])}</td><td>${esc(i[4]||"Not in the pack")}</td></tr>`).join("")}</tbody></table></div>`:"";
+$("reqList").innerHTML=DATA.requests.map(r=>thread(r,r.id)+`<div class="card scroll" style="margin:-2px 0 26px"><table class="stack"><thead><tr><th>Section</th><th class="n">Items</th><th class="n">Received</th><th>Stage</th><th>Feeds area</th><th>Note</th></tr></thead><tbody>${r.sections.map(s=>{const p=secPill(s);return `<tr><td>${esc(s[0]+". "+s[1])}</td><td class="n">${s[2]}</td><td class="n">${s[3]}${s[5]?` + ${s[5]} part`:""}</td><td>${stCell(p,missFor(r.id,s[0]))}</td><td>${esc(areasFor(r.id,s[0])||"Baseline")}</td><td>${esc(s[4]||"")}</td></tr>`}).join("")}</tbody></table></div>${r.id==="fin"?finDetail():""}`).join("");
 
 /* org */
 const card=p=>`<div class="person ${p.lead?"lead":""}"><div class="av">${esc(ini(p.n))}</div><div><b>${esc(p.n)}</b><span class="r">${esc(p.r)}</span>${p.e?`<span class="e">${esc(p.e)}</span>`:""}<div class="o">${esc(p.o)}</div></div></div>`;
