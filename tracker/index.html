@@ -137,6 +137,9 @@ th.n{font-family:inherit;font-size:12px}
 <div class="eyebrow">Overview</div>
 <h1>Where the audit stands</h1>
 <p class="finding" id="finding"></p>
+<h3 style="margin-top:0">Latest updates</h3>
+<div class="card" id="latest"></div>
+<h3>Spend and savings</h3>
 <div class="card"><div class="meters" id="meters"></div></div>
 <h3>Plan: nine weeks, three sign-off gates</h3>
 <p class="sub" style="font-size:14px;margin-bottom:12px">Dates assume week 1 began with the kickoff call on 7 Dec 2026. Audit progress in the top bar is the average stage of the areas.</p><div class="card"><div class="wscroll"><div class="weeks" id="weeks"></div><div class="stages" id="stages"></div></div><div class="gates" id="gates"></div></div>
@@ -266,13 +269,14 @@ th.n{font-family:inherit;font-size:12px}
 /* ===== UPDATE HERE: change values below, then set "updated" to today ===== */
 const DATA={
 updated:"2026-12-11",
+showSavings:false, /* savings figures stay hidden until verified */
 kickoff:"2026-12-07",
 baseline:{total:120000000,note:"Management estimate, confirmed at the week 3 baseline",thirdParty:0.5,minPct:25},
 
 /* Savings register: one line per cost reviewed. annual = current cost a year (Rs).
    saving = annual saving identified (Rs). cls: Estimate | Validated | Negotiable | Dependent | To be sized. Leave annual or saving as null until there is a source */
 register:[
- {area:11,line:"Microsoft 365 licences (4,921)",annual:17200000,saving:4500000,action:"Right-size licences, renegotiate price",cls:"Estimate",note:"Rs 1.72 Cr from the renewal quotes; Rs 45 lakh from Rahul's target table. Pending usage data from IT"},
+ {area:11,line:"Microsoft 365 licences (4,921)",annual:17200000,saving:4500000,action:"Right-size licences, renegotiate price",cls:"Not verified",note:"Rs 1.72 Cr from the renewal quotes. Saving not sized until usage data is verified"},
  {area:1,line:"Firewall replacement proposal (TZ670, 3 years)",annual:null,proposal:312936,saving:null,action:"On hold until licence, capacity and VAPT data comes in",cls:"To be sized",note:"Proposed purchase: Rs 3,12,936 incl. GST for 3 years. Not current spend"}
 ],
 
@@ -281,52 +285,52 @@ areas:[
   q:"Is security spend proportionate to risk, and are VAPT, ISO and VDI priced at market?",
   analyses:"VAPT scope against internet-facing assets; ISO scope and 3-year cycle cost; VDI active users against licences; tool overlap.",
   comparator:"Market rate benchmarks; CERT-In empanelled providers for any VAPT recommendation.",
-  known:["VAPT by Matrix3D twice a year (IP, network and web). Mobile app VAPT pending a test file.","vCISO flagged High and Medium findings marked as Accepted Risk.","IT has proposed replacing the SonicWall TZ570 firewall with a TZ670 (3-year quote Rs 3,12,936).","VDI on Azure for developers and the data team, managed by a vendor; it is the only route to production.","External auditor runs the internal audit for ISO and PIMS."],
+  known:["VAPT by Matrix3D twice a year (IP, network and web). Mobile app VAPT pending a test file.","vCISO flagged High and Medium findings marked as Accepted Risk.","IT has proposed replacing the SonicWall TZ570 firewall with a TZ670 (3-year quote Rs 3,12,936).","Finance pack: a 3-year TZ570 Essential Protection support invoice (Dec 2024) and an invoice for a TZ670 with 3-year Advanced Protection (Jan 2025), both from Micropoint. To confirm with IT: how many firewalls are in use, and where.","Finance pack: Matrix3D consultancy agreement and five VAPT invoices.","Finance pack: Bitdefender GravityZone patch management approval through InfoCloud (endpoint security).","VDI on Azure for developers and the data team, managed by InfoCloud (invoices list VDI for 16 users with managed services); it is the only route to production.","External auditor runs the internal audit for ISO and PIMS."],
   asks:[["tech","A"],["tech","C"],["tech","G"],["fin","A"],["fin","B"],["fin","C"]],
   threads:["firewall"]},
- {id:2,name:"Web maintenance",scope:"AMC scope, work delivered, SLA",status:"Not started",st:"ready",
+ {id:2,name:"Web maintenance",scope:"AMC scope, work delivered, SLA",status:"Data received",st:"progress",
   q:"Does the AMC deliver the scope and service levels being paid for?",
   analyses:"12 months of tickets and hours against contract scope and SLA; technical health check.",
   comparator:"Market AMC rate benchmarks on a standard scope.",
-  known:[],asks:[],todo:"AMC contract and SLA, 12 months of tickets and hours"},
+  known:["Finance pack: Tagnpin bills monthly IT maintenance (Andromeda Loans) and service hosting (Apnapaisa); invoices from Apr to Nov 2026.","Finance pack: Tagnpin service agreement with an engagement tool addendum."],asks:[],todo:"12 months of tickets and hours against the Tagnpin scope and SLA"},
  {id:3,name:"Cloud hosting (AWS)",scope:"Usage, right-sizing, commitments",status:"Data requested",st:"pending",
   q:"Is consumption efficient and appropriately committed?",
   analyses:"Spend by service and environment; idle and oversized resources; Savings Plan and Reserved Instance coverage; data transfer; backup and disaster recovery.",
   comparator:"AWS pricing and FinOps practice.",
-  known:["All AWS usage is on-demand, with no Savings Plans or Reserved Instances.","The old data warehouse sits on an offline physical server for compliance, with no running cost."],
+  known:["All AWS usage is on-demand, with no Savings Plans or Reserved Instances.","The old data warehouse sits on an offline physical server for compliance, with no running cost.","Finance pack: AWS invoices for Apr to Oct 2026, with more than one invoice in some months. Usage data from IT still pending."],
   asks:[["tech","B"],["tech","D"],["fin","B"]]},
  {id:4,name:"Desktops and laptops",scope:"Buy, lease or central procurement",status:"Not started",st:"ready",
   q:"What sourcing model gives the lowest 3 to 4 year cost?",
   analyses:"24 months of purchases, unit prices and approvals; buy, central procurement and lease or device-as-a-service compared; device security baseline.",
   comparator:"Market price benchmarks for purchase and leasing.",
   known:[],asks:[],todo:"24 months of device purchases with unit prices and approvals"},
- {id:5,name:"Customer engagement tools",scope:"SMS, WhatsApp, IVR, email, CRM",status:"Data requested",st:"pending",
+ {id:5,name:"Customer engagement tools",scope:"SMS, WhatsApp, IVR, email, CRM",status:"Data received",st:"progress",
   q:"Are channels duplicated, and are unit rates competitive?",
   analyses:"Tools by channel (SMS, WhatsApp, IVR, email, push, CRM); effective unit rate; paid seats against active users.",
   comparator:"Market benchmarks per message, conversation or minute.",
-  known:["Zoho is in use; modules and seats requested."],
+  known:["Zoho is in use; modules and seats requested.","Finance pack: WebEngage (Webklipper) order form dated May 2026 and quarterly subscription invoices, for push notifications on One Andro.","Finance pack: Tagnpin agreement includes an engagement tool addendum."],
   asks:[["tech","E"],["fin","D"]],todo:"SMS, WhatsApp and IVR provider invoices with volumes"},
- {id:6,name:"Rule engine support",scope:"Renegotiate, replace or in-house",status:"Not started",st:"ready",
+ {id:6,name:"Rule engine support",scope:"Renegotiate, replace or in-house",status:"Data received",st:"progress",
   q:"Which option minimises 3-year cost at acceptable control: renegotiate, replace or bring in-house?",
   analyses:"Contract and support terms; 12 months of changes and tickets; change control, version control and audit trail.",
   comparator:"Alternative platforms; costed in-house option.",
-  known:[],asks:[],todo:"Rule engine contract, support terms and 12 months of change tickets"},
- {id:7,name:"CISO function",scope:"Delivery against remit, operating model",status:"Data requested",st:"pending",
+  known:["Finance pack: Celusion bills monthly support services for the Decide product; invoices from Apr to Nov 2026.","No Celusion contract in the pack."],asks:[],todo:"Celusion contract and support terms; 12 months of change tickets"},
+ {id:7,name:"CISO function",scope:"Delivery against remit, operating model",status:"Data received",st:"progress",
   q:"Is the function delivering against its remit at a competitive cost?",
   analyses:"Contract deliverables against 12 months of output; full-time, virtual and managed-service models compared.",
   comparator:"Market benchmarks for each operating model.",
-  known:["Virtual CISO on site three days a week, with a team in the background; handles lender calls and documentation."],
+  known:["Virtual CISO on site three days a week, with a team in the background; handles lender calls and documentation.","Finance pack: Second Quadrant CISO agreement (renewal, Mar 2026 to Feb 2027) and monthly invoices from Apr to Oct 2026."],
   asks:[["tech","G"],["fin","C"]]},
- {id:8,name:"PR activities",scope:"Technology and tool spend only",status:"Not started",st:"ready",
+ {id:8,name:"PR activities",scope:"Technology and tool spend only",status:"Data received",st:"progress",
   q:"Is technology and tool spend duplicated by marketing tools?",
   analyses:"Subscriptions and overlap. Technology and tool spend only.",
   comparator:"None.",
-  known:[],asks:[],todo:"List of PR and marketing tool subscriptions"},
- {id:9,name:"Other software development",scope:"Vendor rates, delivery, code ownership",status:"Data requested",st:"pending",
+  known:["Finance pack: Slough PR monthly invoices for PR services, Apr to Sep 2026 plus one more month. No agreement in the pack."],asks:[],todo:"List of PR and marketing tool subscriptions"},
+ {id:9,name:"Other software development",scope:"Vendor rates, delivery, code ownership",status:"Data received",st:"progress",
   q:"Are rates, delivery and IP terms favourable?",
   analyses:"Rate cards, billing and delivery record; code ownership, IP and exit clauses; code quality and engineering practice.",
   comparator:"Market benchmarks per role-day.",
-  known:["One vendor supplies five developers and one tester, and handles their payroll and replacements."],
+  known:["One vendor supplies five developers and one tester, and handles their payroll and replacements.","Finance pack: the vendor is Pegasus. Signed agreement with a man-month rate card, 30-day payment terms and a 1-month notice period; monthly invoices from Apr to Oct 2026."],
   asks:[["tech","F"],["fin","C"]]},
  {id:10,name:"In-house engineering team",scope:"Cost against output, team level only",status:"Data requested",st:"pending",
   q:"Does what the in-house team costs make sense against what it delivers, and what is the right in-house and outsourced balance?",
@@ -338,7 +342,7 @@ areas:[
   q:"Is each user on the licence that matches how they actually use it, at the best price?",
   analyses:"Licences held against assigned and active users; mailbox size and email app usage; duplicate licences; vendor quotes on one basis.",
   comparator:"Five vendor quotes for the renewal; Microsoft list pricing.",
-  known:["4,921 licences, about Rs 1.72 Cr a year across five vendor quotes.","Most users are likely light email users rather than power users."],
+  known:["4,921 licences, about Rs 1.72 Cr a year across five vendor quotes.","Most users are likely light email users rather than power users.","Finance pack: InfoCloud invoices include Exchange Online (Plan 1) licences, so InfoCloud may be the current Microsoft vendor. To confirm."],
   asks:[["m365","*"]],threads:["m365"],m365:true}
 ],
 
@@ -358,8 +362,13 @@ troopod:[
  {n:"Rahul Bhola",r:"Technical lead",e:"",o:"Chief Technology Officer. Cloud, engineering and technical assessment."},
  {n:"Jaanya Dhingra",r:"Project manager",e:"",o:"Data requests, tracker and weekly reporting."}],
 vendors:[
- ["Development vendor (name to confirm)","5 developers and 1 tester, payroll and replacements","","9"],
- ["Azure VDI vendor (name to confirm)","Manages VDI for developers and data team","","1"],
+ ["Pegasus","5 developers and 1 tester, payroll and replacements","","9"],
+ ["InfoCloud","Azure VDI managed services; Exchange Online licences; Bitdefender","","1, 11"],
+ ["Tagnpin","IT maintenance, service hosting, engagement tool","","2, 5"],
+ ["Celusion","Support services for the Decide rule engine","","6"],
+ ["WebEngage (Webklipper)","Push notifications for One Andro","","5"],
+ ["Second Quadrant","Virtual CISO","","7"],
+ ["Slough PR","PR services","","8"],
  ["Matrix3D Infocom","VAPT, twice a year; mobile app test pending","Rajaram Ray","1"],
  ["Micropoint (MPCL)","SonicWall firewall supply and renewal","Furqaan Ghodke","1"],
  ["Welldone Computer","Firewall quote","","1"],
@@ -369,18 +378,38 @@ vendors:[
 requests:[
  {id:"tech",name:"Tech information request",sheet:"Tech Information Request.xlsx",to:"Raviraj Shah, Mandar Nalawade",thread:"Troopod x Andromeda | Tech",sent:"?",stage:"Awaiting response",st:"pending",next:"Awaiting response from Raviraj and Mandar; Section A (firewall) first",
   sections:[["A","Firewall replacement (priority)",11,0],["B","AWS infrastructure",7,0],["C","Azure VDI",5,0],["D","Offline physical server",3,0,"Can be skipped if single server with no running cost"],["E","Tools and licences",3,0],["F","Technical team and vendors",3,0],["G","Compliance and security",4,0]]},
- {id:"fin",name:"Finance information request",sheet:"Finance Information Request.xlsx",to:"Aniket",thread:"Troopod x Andromeda | Finance",sent:"?",stage:"Data promised",st:"progress",next:"Aniket confirmed he will send the finance data; follow up if not in by early next week",
-  sections:[["A","Firewall and IT security spend (priority)",4,0],["B","Cloud and infrastructure costs",3,0],["C","Vendor contracts and agreements",6,0],["D","Software and subscriptions",2,0],["E","Summary financials",3,0,"Feeds the week 3 baseline"]]},
+ {id:"fin",name:"Finance information request",sheet:"Finance Information Request.xlsx",to:"Aniket",thread:"Troopod x Andromeda | Finance",sent:"?",stage:"Partially received",st:"progress",next:"Ask Aniket for the 6 missing items and the months not covered (pack covers Apr to Oct or Nov 2026)",
+  sections:[["A","Firewall and IT security spend (priority)",4,1,"",2],["B","Cloud and infrastructure costs",3,0,"Apr to Oct 2026 only",3],["C","Vendor contracts and agreements",6,3,"",2],["D","Software and subscriptions",2,0,"No Jira or Zoho invoices",1],["E","Summary financials",3,0,"Feeds the week 3 baseline",0]]},
  {id:"m365",name:"Microsoft 365 licence review",sheet:"Microsoft 365 Licence Review.xlsx",to:"Raviraj Shah",thread:"Troopod x Andromeda | Tech",sent:"",stage:"Ready to send",st:"ready",next:"Send sheet; confirm renewal date and whether a vendor is committed",
   sections:[["1","Duplicate mailbox licences",2,0],["2","Apps for business + Basic to Standard",2,0],["3","Move up to 200 users to Business Basic",2,0],["4","Kiosk for light users",5,0],["5","Teams add-ons for Wealth",2,0],["6","Current licences baseline",3,0],["7","Vendor quotes",3,0]]}
 ],
+finItems:[
+ ["A1","All firewall replacement quotations","Received","done","All four quotes came through Raju on the firewall thread (9 Dec)"],
+ ["A2","TZ570 purchase invoice and licence renewal invoices","Partial","progress","TZ570 3-year support invoice (Dec 2024). Original TZ570 purchase invoice missing. Also a TZ670 invoice (Jan 2025)"],
+ ["A4","Other network and security spend (endpoint security etc.)","Partial","progress","Bitdefender patch management approval through InfoCloud"],
+ ["A5","Other pending IT purchase approvals or quotations","Missing","pending",""],
+ ["B1","AWS invoices, last 12 months","Partial","progress","Apr to Oct 2026"],
+ ["B2","Microsoft Azure invoices incl. VDI, last 12 months","Partial","progress","InfoCloud, Apr to Oct 2026"],
+ ["B3","Contract and invoices of the VDI vendor","Partial","progress","InfoCloud invoices; no contract"],
+ ["C1","Development vendor agreement","Received","done","Pegasus signed agreement"],
+ ["C2","Development vendor invoices, last 12 months","Partial","progress","Apr to Oct 2026"],
+ ["C3","Virtual CISO agreement and invoices","Received","done","Second Quadrant agreement and Apr to Oct 2026 invoices"],
+ ["C4","VAPT vendor (Matrix3D) agreement and invoices","Received","done","Agreement and five invoices"],
+ ["C5","ISO / PIMS audit agreements and fees","Missing","pending",""],
+ ["C6","Any other IT vendor agreements","Partial","progress","Tagnpin agreement, WebEngage order form. No agreements for Celusion, Slough PR or InfoCloud"],
+ ["D1","Jira and Zoho invoices","Missing","pending",""],
+ ["D2","Other recurring software and SaaS","Partial","progress","WebEngage, Tagnpin"],
+ ["E1","IT expense ledger, last 12 months","Missing","pending",""],
+ ["E2","Current-year IT budget","Missing","pending",""],
+ ["E3","Upcoming renewals or committed payments","Missing","pending",""]],
+finPack:"2 zip files, 89 PDFs, received 11 Dec 2026. Folders: Outsourse (Pegasus), Resource for Rule Engine (Celusion), PR Activities (Slough PR), Push Notification for One Andro (WebEngage), VAPT for web and IP web Audit (Matrix3D), AWS Support, CISO (Second Quadrant), Firewall, IT Maintenance Charges (Tagnpin), Microsoft Azure and Outlook (InfoCloud). Some PDFs are scans without text.",
 threads:{
  firewall:{name:"Firewall replacement (TZ570 to TZ670)",to:"Raju Pemberthi, for Mandar",thread:"Re: FW: VAPT Reports (Finding Risk)",sent:"2026-12-09",stage:"Awaiting IT data",st:"progress",
   next:"Licence page, firmware version, user count and limit hit, VAPT findings; then our final recommendation",
   view:"Hold the 3-year order: both models are Gen 7 with the same security services, so a licence renewal and firmware update may fix it."},
  m365:{name:"Microsoft 365 renewal",to:"Raviraj Shah",thread:"Troopod x Andromeda | Tech",sent:"",stage:"Ready to send",st:"ready",
   next:"Send the licence review sheet; confirm the renewal date and whether a vendor is committed",
-  view:"Rahul's target: about Rs 45 lakh a year off Rs 1.72 Cr through right-sized licences and a negotiated price, subject to usage data."}
+  view:"Savings from right-sized licences and a negotiated price, to be sized once usage data is in and verified."}
 },
 fwQuotes:[
  ["Vendor in IT's 1 Dec email: TZ670 + 3 years",265200,312936,""],
@@ -402,10 +431,13 @@ next:[
  ["Send Microsoft 365 licence review sheet","Jaanya","11","Ready to send","ready"],
  ["Confirm Microsoft 365 renewal date and vendor status","Raju","11","Pending","pending"],
  ["Follow up with Raviraj and Mandar on tech request, Section A first","Jaanya","1, 3, 5, 7, 9, 10","Awaiting response","pending"],
- ["Receive finance data from Aniket","Aniket","Baseline","Data promised","progress"],
- ["Issue data requests for areas 2, 4, 6 and 8","Jaanya","2, 4, 6, 8","Not started","pending"],
+ ["Ask Aniket for the 6 missing finance items and months before Apr 2026","Jaanya","Baseline","Not started","pending"],
+ ["Ask IT how many firewalls are in use, given the TZ670 invoice from Jan 2025","Jaanya","1","Not started","pending"],
+ ["Issue data requests for area 4, and tickets and scope for areas 2, 6 and 8","Jaanya","2, 4, 6, 8","Not started","pending"],
  ["Confirm Aniket's email address","Jaanya","Finance","Pending","pending"]],
 log:[
+ ["2026-12-11","Aniket shared the finance pack: 2 zip files, 89 PDFs. 4 of 18 finance items received in full, 8 in part, 6 missing. Most invoices cover Apr to Oct or Nov 2026."],
+ ["2026-12-11","Finance pack shows a TZ670 with 3-year protection already bought in Jan 2025. To raise with IT before the new firewall order."],
  ["2026-12-11","Tracker reorganised by the ten audit areas in the proposal, plus Microsoft 365."],
  ["2026-12-10","Aniket confirmed he will send the finance data. Tech request awaiting response from Raviraj and Mandar."],
  ["2026-12-10","Microsoft 365 licence review sheet (19 items) prepared for the tech team."],
@@ -437,13 +469,13 @@ const two=n=>String(n).padStart(2,"0");
 const AREA=id=>DATA.areas.find(a=>a.id===id);
 const STAGES=["Not started","Data requested","Data received","In review","Findings ready","Done"];
 const spct=st=>{const i=STAGES.indexOf(st);return i<0?0:Math.round(i/(STAGES.length-1)*100)};
-const STC={"In review":"var(--accent)","Data requested":"var(--amber)","Not started":"var(--text3)","Findings ready":"var(--green)","Done":"var(--green)"};
+const STC={"Data received":"var(--alt)","In review":"var(--accent)","Data requested":"var(--amber)","Not started":"var(--text3)","Findings ready":"var(--green)","Done":"var(--green)"};
 
 /* tabs */
 const TABS=[["Overview",[["overview","Overview",""],["org","Org structure",""]]],
+ ["Updates",[["next","Next steps",""],["log","Activity log",""]]],
  ["Audit areas",DATA.areas.map(a=>["area-"+a.id,a.name,two(a.id),a.status])],
- ["Requests",[["requests","Data requests",""],["files","Files",""]]],
- ["Updates",[["next","Next steps",""],["log","Activity log",""]]]];
+ ["Requests",[["requests","Data requests",""],["files","Files",""]]]];
 $("tabs").innerHTML=TABS.map(g=>`<div class="glabel">${esc(g[0])}</div>`+g[1].map(t=>`<button class="tab" role="tab" type="button" data-s="${t[0]}"><span class="num">${t[2]||"·"}</span>${esc(t[1])}${t[3]?`<i class="dot" style="background:${STC[t[3]]||"var(--text3)"}"></i>`:""}</button>`).join("")).join("");
 const IDS=TABS.flatMap(g=>g[1].map(t=>t[0]));
 const show=id=>{if(!IDS.includes(id))id="overview";
@@ -460,10 +492,10 @@ $("wk").textContent=wk<1?"Before kickoff":wk>9?"Audit window closed":"Week "+wk+
 $("upd").textContent="Last updated "+fd(DATA.updated);
 {const ap=Math.round(DATA.areas.reduce((s,a)=>s+spct(a.status),0)/DATA.areas.length);
  const tl=Math.max(0,Math.min(100,Math.round((today-k0)/864e5/63*100)));
- const it=DATA.requests.reduce((a,r)=>{r.sections.forEach(x=>{a[0]+=x[2];a[1]+=x[3]});return a},[0,0]);
+ const it=DATA.requests.reduce((a,r)=>{r.sections.forEach(x=>{a[0]+=x[2];a[1]+=x[3];a[2]+=(x[5]||0)});return a},[0,0,0]);
  const dr=it[0]?Math.round(it[1]/it[0]*100):0;
  const tp=(l,v,sub,c)=>`<div class="tp"><div class="h"><span>${esc(l)}</span><span><b>${v}%</b> ${esc(sub)}</span></div><div class="tbar"><i style="width:${Math.max(v,v>0?2:0)}%;background:${c}"></i></div></div>`;
- $("tprog").innerHTML=tp("Audit progress",ap,"across "+DATA.areas.length+" areas","var(--accent)")+tp("Timeline",tl,"of 9 weeks","var(--alt)")+tp("Data received",dr,it[1]+" of "+it[0]+" items","var(--green)");}
+ $("tprog").innerHTML=tp("Audit progress",ap,"across "+DATA.areas.length+" areas","var(--accent)")+tp("Timeline",tl,"of 9 weeks","var(--alt)")+tp("Data received",dr,it[1]+" of "+it[0]+", "+it[2]+" in part","var(--green)");}
 
 /* money */
 const B=DATA.baseline;const target=B.total*B.thirdParty*B.minPct/100;
@@ -472,13 +504,13 @@ const ident=DATA.register.reduce((a,r)=>a+(r.saving||0),0);
 const valid=DATA.register.filter(r=>r.cls==="Validated").reduce((a,r)=>a+(r.saving||0),0);
 const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
 const started=DATA.areas.filter(a=>a.status!=="Not started").length;
-$("finding").innerHTML=`<b>${esc(rs(reviewed))} of about ${esc(rs(B.total))} a year is under review (${pct(reviewed,B.total)}%), with an estimated ${esc(rs(ident))} a year of savings.</b> ${started} of ${DATA.areas.length} areas have started. Nothing is validated yet; the spend baseline is due at the end of week 3.`;
+$("finding").innerHTML=`<b>${esc(rs(reviewed))} of about ${esc(rs(B.total))} a year is under review (${pct(reviewed,B.total)}%).</b> ${DATA.showSavings?`Estimated savings: ${esc(rs(ident))} a year. `:"Savings will be sized once the data is verified. "}${started} of ${DATA.areas.length} areas have started. Nothing is validated yet; the spend baseline is due at the end of week 3.`;
 const meter=(title,big,small,fillPct,color,markPct,left,right)=>`<div><div class="mh"><b>${esc(title)}</b><span class="big">${esc(big)} <small>${esc(small)}</small></span></div>
 <div class="mtrack"><div class="mfill" style="width:${Math.min(100,Math.max(fillPct,fillPct>0?1.2:0))}%;background:${color}"></div>${markPct!=null?`<div class="mmark" style="left:${Math.min(99.5,markPct)}%" title="Target"></div>`:""}</div>
 <div class="mfoot"><span>${left}</span><span>${right}</span></div></div>`;
 $("meters").innerHTML=
  meter("Spend under review",pct(reviewed,B.total)+"%",rs(reviewed)+" of "+rs(B.total)+" a year",pct(reviewed,B.total),"var(--accent)",null,`<b>${esc(rs(reviewed))}</b> a year under review`,`₹12 Cr: ${esc(B.note.toLowerCase())}`)+
- meter("Savings estimated",pct(ident,reviewed)+"%",rs(ident)+" a year, of spend reviewed",pct(ident,reviewed),"var(--amber)",B.minPct,`<b>${esc(rs(ident))}</b> a year, estimate only, not validated`,`Marker: ${B.minPct}% minimum target`)+
+ (DATA.showSavings?meter("Savings estimated",pct(ident,reviewed)+"%",rs(ident)+" a year, of spend reviewed",pct(ident,reviewed),"var(--amber)",B.minPct,`<b>${esc(rs(ident))}</b> a year, estimate only, not validated`,`Marker: ${B.minPct}% minimum target`):meter("Savings estimated","Not sized yet","",0,"var(--amber)",B.minPct,"No figure until the data is verified",`Marker: ${B.minPct}% minimum target`))+
  meter("Savings validated",pct(valid,target)+"%",rs(valid)+" of "+rs(target)+" minimum target",pct(valid,target),"var(--green)",null,`<b>${esc(rs(valid))}</b> signed off`,`Proposal's illustrative minimum: ${B.minPct}% of third-party spend at ${Math.round(B.thirdParty*100)}% of ${esc(rs(B.total))}`);
 
 /* plan */
@@ -489,8 +521,8 @@ $("stages").innerHTML=Array.from({length:9},(_,i)=>{const w=i+1;const s=STG.filt
 $("gates").innerHTML=[[3,"Baseline sign-off","CFO and finance controller confirm the spend baseline"],[5,"Interim readout","CFO and IT head review first findings and quick wins"],[9,"Final readout","Report, deck and savings register to CFO and leadership"]]
  .map(g=>`<div class="gate"><span>End of W${g[0]} · ${esc(fdD(addD(k0,g[0]*7-1)))}</span><b>${esc(g[1])}</b>${esc(g[2])}</div>`).join("");
 $("atiles").innerHTML=DATA.areas.map(a=>`<button class="atile" type="button" data-go="area-${a.id}"><span class="an">${two(a.id)}</span><b>${esc(a.name)}</b><span style="font-size:12.5px;color:var(--text3)">${esc(a.scope)}</span>${pill(a.status,a.st)}<div class="abar" title="${spct(a.status)}% through the area stages"><i style="width:${spct(a.status)}%"></i></div></button>`).join("");
-const regRows=rows=>rows.map(r=>`<tr><td>${two(r.area)} ${esc(AREA(r.area).name)}</td><td>${esc(r.line)}<div style="font-size:12px;color:var(--text3)">${esc(fixRs(r.note||""))}</div></td><td class="n">${r.annual!=null?esc(rs(r.annual)):"Not current spend"}</td><td>${esc(r.action)}</td><td class="n">${r.saving!=null?esc(rs(r.saving)):"To be sized"}</td><td>${pill(r.cls,r.cls==="Validated"?"done":r.cls==="To be sized"?"ready":"pending")}</td></tr>`).join("");
-$("register").innerHTML=regRows(DATA.register)+`<tr class="tot"><td>Total</td><td></td><td class="n">${esc(rs(reviewed))}</td><td></td><td class="n">${esc(rs(ident))}</td><td></td></tr>`;
+const regRows=rows=>rows.map(r=>`<tr><td>${two(r.area)} ${esc(AREA(r.area).name)}</td><td>${esc(r.line)}<div style="font-size:12px;color:var(--text3)">${esc(fixRs(r.note||""))}</div></td><td class="n">${r.annual!=null?esc(rs(r.annual)):"Not current spend"}</td><td>${esc(r.action)}</td><td class="n">${r.saving!=null&&DATA.showSavings?esc(rs(r.saving)):"Not sized yet"}</td><td>${pill(r.cls,r.cls==="Validated"?"done":(r.cls==="To be sized"||r.cls==="Not verified")?"ready":"pending")}</td></tr>`).join("");
+$("register").innerHTML=regRows(DATA.register)+`<tr class="tot"><td>Total</td><td></td><td class="n">${esc(rs(reviewed))}</td><td></td><td class="n">${DATA.showSavings?esc(rs(ident)):"Not sized yet"}</td><td></td></tr>`;
 
 /* threads, requests */
 const fileBtns=k=>FILES.some(f=>f.key===k)?`<div class="btns"><button class="btn dl" data-k="${esc(k)}" type="button">Download sheet</button><button class="btn ghost gof" data-k="${esc(k)}" type="button">Preview</button></div>`:"";
@@ -498,7 +530,7 @@ const thread=(r,k)=>`<div class="card th"><div class="thh"><b>${esc(r.name)}</b>
 <dl class="meta"><dt>With</dt><dd>${esc(r.to)}</dd><dt>Sent on</dt><dd>${esc(fd(r.sent))}</dd><dt>Thread</dt><dd>${esc(r.thread)}</dd>${r.sheet?`<dt>Sheet</dt><dd>${esc(r.sheet)}</dd>`:""}</dl>
 ${r.view?`<div class="view"><span>Our view: </span>${esc(fixRs(r.view))}</div>`:""}<div class="nx"><span>Next: </span>${esc(r.next)}</div>${k?fileBtns(k):""}</div>`;
 const REQ=id=>DATA.requests.find(r=>r.id===id);
-const secPill=s=>s[3]===0?["Pending","pending"]:s[3]<s[2]?["Partially shared","progress"]:["Received","done"];
+const secPill=s=>s[3]>=s[2]?["Received","done"]:(s[3]>0||(s[5]||0)>0)?["Partially received","progress"]:["Pending","pending"];
 const areasFor=(rid,sid)=>DATA.areas.filter(a=>a.asks.some(x=>x[0]===rid&&(x[1]===sid||x[1]==="*"))).map(a=>two(a.id)).join(", ");
 
 /* area sections */
@@ -512,20 +544,21 @@ $("areaSecs").innerHTML=DATA.areas.map(a=>{
 <div class="qcard"><div class="l">Central question</div><p>${esc(a.q)}</p></div>
 <div class="g2"><div class="card kv"><div><div class="l">Principal analyses</div><p>${esc(a.analyses)}</p></div></div><div class="card kv"><div><div class="l">Market comparator</div><p>${esc(a.comparator)}</p></div></div></div>
 <h3>Spend and savings</h3>
-<div class="nums"><div class="card"><div class="l">Spend under review a year</div><div class="v">${ar?esc(rs(ar)):prop?"Proposal only":"Not yet"}</div>${prop?`<div class="l" style="margin-top:4px">${esc(rsx(prop))} proposed purchase</div>`:""}</div><div class="card"><div class="l">Savings estimated a year</div><div class="v" style="color:${as?"var(--amber)":"inherit"}">${as?esc(rs(as)):"Not yet"}</div></div><div class="card"><div class="l">Savings validated</div><div class="v" style="color:${av?"var(--green)":"inherit"}">${esc(rs(av)||"₹0")}</div></div></div>
+<div class="nums"><div class="card"><div class="l">Spend under review a year</div><div class="v">${ar?esc(rs(ar)):prop?"Proposal only":"Not yet"}</div>${prop?`<div class="l" style="margin-top:4px">${esc(rsx(prop))} proposed purchase</div>`:""}</div><div class="card"><div class="l">Savings estimated a year</div><div class="v" style="color:${as&&DATA.showSavings?"var(--amber)":"inherit"}">${as&&DATA.showSavings?esc(rs(as)):"Not sized yet"}</div></div><div class="card"><div class="l">Savings validated</div><div class="v" style="color:${av?"var(--green)":"inherit"}">${esc(rs(av)||"₹0")}</div></div></div>
 ${reg.length?`<div class="card scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Area</th><th>Line</th><th class="n">Current a year</th><th>Proposed action</th><th class="n">Saving a year</th><th>Class</th></tr></thead><tbody>${regRows(reg)}</tbody></table></div>`:""}
 ${threads?`<h3>Open threads</h3>${threads}`:""}
 ${a.id===1?`<h3>Firewall quotes on the table</h3><div class="card scroll"><table class="stack"><thead><tr><th>Option</th><th class="n">Before GST</th><th class="n">With GST</th><th>Note</th></tr></thead><tbody>${DATA.fwQuotes.map(q=>`<tr><td>${esc(q[0])}</td><td class="n">${esc(rsx(q[1]))}</td><td class="n">${esc(rsx(q[2]))}</td><td>${esc(q[3])}</td></tr>`).join("")}</tbody></table></div>`:""}
-${a.m365?`<h3>Savings levers</h3><div class="card scroll"><table class="stack"><thead><tr><th>Change</th><th class="n">Saving a year</th><th>Data needed</th></tr></thead><tbody>${DATA.m365rows.map(m=>`<tr><td>${esc(fixRs(m[0]))}</td><td class="n">about ${esc(rs(m[1]))}</td><td>${esc(m[2])}</td></tr>`).join("")}<tr class="tot"><td>Total</td><td class="n">about ${esc(rs(DATA.m365total))}</td><td>Brings about ₹1.72 Cr down to about ₹1.25 to 1.30 Cr (Rahul's table)</td></tr></tbody></table></div>`:""}
+${a.m365?`<h3>Savings levers</h3><div class="card scroll"><table class="stack"><thead><tr><th>Change</th>${DATA.showSavings?'<th class="n">Saving a year</th>':""}<th>Data needed</th></tr></thead><tbody>${DATA.m365rows.map(m=>`<tr><td>${esc(DATA.showSavings?fixRs(m[0]):fixRs(m[0]).replace(/ to about ₹[0-9,]+/,""))}</td>${DATA.showSavings?`<td class="n">about ${esc(rs(m[1]))}</td>`:""}<td>${esc(m[2])}</td></tr>`).join("")}${DATA.showSavings?`<tr class="tot"><td>Total</td><td class="n">about ${esc(rs(DATA.m365total))}</td><td>Rahul's table</td></tr>`:""}</tbody></table>${DATA.showSavings?"":`<p class="empty" style="margin-top:10px">Savings per lever will be added once usage data is verified.</p>`}</div>`:""}
 <h3>What we know so far</h3>
 <div class="card">${a.known.length?`<ul class="known">${a.known.map(k=>`<li>${esc(fixRs(k))}</li>`).join("")}</ul>`:`<p class="empty">Nothing yet. Work on this area has not started.</p>`}</div>
 <h3>Data requested</h3>
-<div class="card scroll">${asks.length?`<table class="stack"><thead><tr><th>Sheet</th><th>Section</th><th class="n">Items</th><th class="n">Received</th><th>Stage</th></tr></thead><tbody>${asks.map(x=>{const p=secPill(x.s);return `<tr><td>${esc(x.r.name)}</td><td>${esc(x.s[0]+". "+x.s[1])}</td><td class="n">${x.s[2]}</td><td class="n">${x.s[3]}</td><td>${pill(p[0],p[1])}</td></tr>`}).join("")}</tbody></table>`:`<p class="empty">No data requested yet.</p>`}
+<div class="card scroll">${asks.length?`<table class="stack"><thead><tr><th>Sheet</th><th>Section</th><th class="n">Items</th><th class="n">Received</th><th>Stage</th></tr></thead><tbody>${asks.map(x=>{const p=secPill(x.s);return `<tr><td>${esc(x.r.name)}</td><td>${esc(x.s[0]+". "+x.s[1])}</td><td class="n">${x.s[2]}</td><td class="n">${x.s[3]}${x.s[5]?` + ${x.s[5]} part`:""}</td><td>${pill(p[0],p[1])}</td></tr>`}).join("")}</tbody></table>`:`<p class="empty">No data requested yet.</p>`}
 ${a.todo?`<p class="empty" style="margin-top:${asks.length?"12px":"8px"}">Still to request: ${esc(a.todo)}.</p>`:""}</div>
 </section>`}).join("");
 
 /* requests tab */
-$("reqList").innerHTML=DATA.requests.map(r=>thread(r,r.id)+`<div class="card scroll" style="margin:-2px 0 26px"><table class="stack"><thead><tr><th>Section</th><th class="n">Items</th><th class="n">Received</th><th>Stage</th><th>Feeds area</th><th>Note</th></tr></thead><tbody>${r.sections.map(s=>{const p=secPill(s);return `<tr><td>${esc(s[0]+". "+s[1])}</td><td class="n">${s[2]}</td><td class="n">${s[3]}</td><td>${pill(p[0],p[1])}</td><td>${esc(areasFor(r.id,s[0])||"Baseline")}</td><td>${esc(s[4]||"")}</td></tr>`}).join("")}</tbody></table></div>`).join("");
+const finDetail=()=>DATA.finItems?`<h3 style="margin-top:6px">Finance pack, item by item</h3><p class="sub" style="font-size:14px;margin-bottom:12px">${esc(DATA.finPack)}</p><div class="card scroll" style="margin-bottom:26px"><table class="stack"><thead><tr><th>Item</th><th>Requested</th><th>Status</th><th>What came</th></tr></thead><tbody>${DATA.finItems.map(i=>`<tr><td>${esc(i[0])}</td><td>${esc(i[1])}</td><td>${pill(i[2],i[3])}</td><td>${esc(i[4]||"Not in the pack")}</td></tr>`).join("")}</tbody></table></div>`:"";
+$("reqList").innerHTML=DATA.requests.map(r=>thread(r,r.id)+`<div class="card scroll" style="margin:-2px 0 26px"><table class="stack"><thead><tr><th>Section</th><th class="n">Items</th><th class="n">Received</th><th>Stage</th><th>Feeds area</th><th>Note</th></tr></thead><tbody>${r.sections.map(s=>{const p=secPill(s);return `<tr><td>${esc(s[0]+". "+s[1])}</td><td class="n">${s[2]}</td><td class="n">${s[3]}${s[5]?` + ${s[5]} part`:""}</td><td>${pill(p[0],p[1])}</td><td>${esc(areasFor(r.id,s[0])||"Baseline")}</td><td>${esc(s[4]||"")}</td></tr>`}).join("")}</tbody></table></div>${r.id==="fin"?finDetail():""}`).join("");
 
 /* org */
 const card=p=>`<div class="person ${p.lead?"lead":""}"><div class="av">${esc(ini(p.n))}</div><div><b>${esc(p.n)}</b><span class="r">${esc(p.r)}</span>${p.e?`<span class="e">${esc(p.e)}</span>`:""}<div class="o">${esc(p.o)}</div></div></div>`;
@@ -536,6 +569,7 @@ $("vendors").innerHTML=DATA.vendors.map(v=>`<tr><td><b style="font-weight:600">$
 
 /* next, log */
 $("nextSteps").innerHTML=DATA.next.map(n=>`<tr><td>${esc(n[0])}</td><td>${esc(n[1])}</td><td>${esc(n[2])}</td><td>${pill(n[3],n[4])}</td></tr>`).join("");
+$("latest").innerHTML=DATA.log.slice(0,4).map((l,i)=>`<div class="tl"><div class="d">${esc(fd(l[0]))}</div><div class="m"><div class="dt"></div>${i<3?'<div class="ln"></div>':""}</div><div class="t">${esc(fixRs(l[1]))}</div></div>`).join("")+`<div class="btns" style="margin-top:6px"><button class="btn ghost" type="button" data-go="log">Full activity log</button><button class="btn ghost" type="button" data-go="next">Next steps</button></div>`;
 $("logList").innerHTML=DATA.log.map((l,i)=>`<div class="tl"><div class="d">${esc(fd(l[0]))}</div><div class="m"><div class="dt"></div>${i<DATA.log.length-1?'<div class="ln"></div>':""}</div><div class="t">${esc(l[1])}</div></div>`).join("");
 
 /* files */
